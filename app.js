@@ -24,10 +24,10 @@ $$('.up').forEach(u=>u.onclick=()=>$('.tabs').scrollIntoView({behavior:'smooth',
 const mSel=$('#mat');mSel.innerHTML=D.order.map(t=>`<option>${t}</option>`).join('');
 const dimName={T:t=>t==='DÀY'?'Dày (T)':t==='ĐƯỜNG KÍNH'?'Đường kính (D)':'Kích thước (D/W)',W:()=>'Rộng (W)',L:()=>'Dài (L)'};
 function buildInputs(){const m=D.tra[mSel.value],k=[['T',m.tLabel]];if(m.hasW)k.push(['W','RỘNG']);if(m.hasL)k.push(['L','DÀI']);
- $('#dims').innerHTML=k.map(([c,l])=>`<div class="fld"><label>${dimName[c](l)} <i>mm</i></label><div class="two"><input id="n${c}" inputmode="none" data-num placeholder="Nhập số" autocomplete="off"><input id="m${c}" class="meas" inputmode="none" data-num placeholder="Đo thực tế" autocomplete="off"></div></div>`).join('');
+ $('#dims').innerHTML=k.map(([c,l])=>`<div class="fld"><label>${dimName[c](l)} <i>mm</i></label><input id="n${c}" inputmode="none" data-num placeholder="Nhập số" autocomplete="off"></div>`).join('');
  $$('#dims input').forEach(i=>i.oninput=calcMat);calcMat()}
 function tblHtml(b,ri,ci){return`<details><summary>Xem toàn bộ bảng ${b.dim}</summary><div class="tw"><table><thead><tr><th></th>${b.cols.map((c,i)=>`<th class="${i===ci?'hc':''}">${c.label}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr class="${i===ri?'hr':''}"><th>${r.label}</th>${r.vals.map((v,j)=>`<td class="${i===ri&&j===ci?'hit':j===ci?'hc':''}">${v??''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
-function calcMat(){const m=D.tra[mSel.value],out=[];const v={T:num($('#nT')?.value),W:num($('#nW')?.value),L:num($('#nL')?.value)},ms={T:num($('#mT')?.value),W:num($('#mW')?.value),L:num($('#mL')?.value)};
+function calcMat(){const m=D.tra[mSel.value],out=[];const v={T:num($('#nT')?.value),W:num($('#nW')?.value),L:num($('#nL')?.value)};
  if(isNaN(v.T)){$('#matOut').innerHTML='<div class="hint">Nhập <b>thông số</b> (ví dụ độ dày) để xem dung sai theo bảng.</div>';return}
  m.blocks.forEach(b=>{const tg=b.dim==='RỘNG'?'W':b.dim==='DÀI'?'L':'T',nom=v[tg],key=b.dim==='DÀI'?'L':'W',name=tg==='T'?m.tLabel:b.dim;
   const ri=b.rows.findIndex(r=>inIv(v.T,r.iv));
@@ -39,7 +39,7 @@ function calcMat(){const m=D.tra[mSel.value],out=[];const v={T:num($('#nT')?.val
   if(t.k==='none'||t.k==='text'||t.k==='amb'){const msg=t.k==='none'?'Bảng không quy định':t.k==='amb'?`<b>${raw}</b><small>Ô gốc ghi chưa rõ dấu, vui lòng đối chiếu bảng gốc</small>`:`<b>${raw}</b>`;
    out.push(card(`Dung sai ${name}${nom>=0?' · '+f(nom)+' mm':''}`,lines,msg,null,0,tblHtml(b,ri,ci)));return}
   const rr=isNaN(nom)?null:rng(t,nom);
-  out.push(card(`Dung sai ${name}${nom>=0?' · '+f(nom)+' mm':''}`,lines,`<b>${raw.replace(/\s+/g,' ')}</b>${t.pct&&rr?` <small>= ± ${f(rr.d)} mm</small>`:t.k==='sym'?' <small>mm</small>':' <small>mm</small>'}`,rr,ms[tg],tblHtml(b,ri,ci)))});
+  out.push(card(`Dung sai ${name}${nom>=0?' · '+f(nom)+' mm':''}`,lines,`<b>${raw.replace(/\s+/g,' ')}</b>${t.pct&&rr?` <small>= ± ${f(rr.d)} mm</small>`:t.k==='sym'?' <small>mm</small>':' <small>mm</small>'}`,rr,NaN,tblHtml(b,ri,ci)))});
  if(m.bend.length){const r=m.bend.find(x=>inIv(v.T,x.iv));out.push(r?card('Độ cong',[`Dải dày: <b>${r.label}</b>`],`<b>${r.v}</b>`,null,0):warn('Độ cong: độ dày nằm ngoài bảng.'))}
  $('#matOut').innerHTML=out.join('')}
 mSel.onchange=buildInputs;buildInputs();
@@ -49,7 +49,7 @@ const W=D.wire,codes=[...new Set(W.rows.map(r=>r.code))];
 $('#wcode').innerHTML=codes.map(c=>`<option>${c}</option>`).join('');
 const wr=r=>{const m=String(r).match(/^([\d.]+)\s*-\s*([\d.]+)$/),x=String(r).match(/^([\d.]+)x([\d.]+)$/);return m?[+m[1],+m[2]]:x?[+x[1],+x[1]]:[+r,+r]};
 const wTable=(t,hi)=>`<details><summary>Xem toàn bộ bảng</summary><div class="tw"><table><thead><tr><th>Đường kính dây</th><th>DS</th><th>Độ lệch tâm</th></tr></thead><tbody>${t.map((r,i)=>`<tr class="${i===hi?'hr':''}"><th>${r.label}</th><td>${r.ds}</td><td>${r.ecc}</td></tr>`).join('')}</tbody></table></div></details>`;
-function calcWire(){const c=$('#wcode').value,d=num($('#wd').value),me=num($('#wm').value),rows=W.rows.filter(r=>r.code===c);let o='';
+function calcWire(){const c=$('#wcode').value,d=num($('#wd').value),me=NaN,rows=W.rows.filter(r=>r.code===c);let o='';
  const list=`<details><summary>Các dải của ${c}</summary><div class="tw"><table><thead><tr><th>Đường kính (mm)</th><th>Dung sai</th><th>Tiêu chuẩn</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r.range}</th><td>${r.tol||''}</td><td>${r.std||''}</td></tr>`).join('')}</tbody></table></div></details>`;
  if(isNaN(d)){$('#wOut').innerHTML='<div class="hint">Chọn <b>mã vật liệu</b> và nhập <b>đường kính dây</b> để tra dung sai.</div>'+list;return}
  const hit=rows.filter(r=>{const[a,b]=wr(r.range);return d>=a-1e-9&&d<=b+1e-9});
@@ -58,7 +58,7 @@ function calcWire(){const c=$('#wcode').value,d=num($('#wd').value),me=num($('#w
  const ds=[[W.t1,'Bảng 1'],[W.t2,'Bảng 2']].map(([t,n])=>{const i=t.findIndex(r=>inIv(d,r.iv));if(i<0)return warn(`<b>Dung sai & độ lệch tâm – ${n}</b>: ngoài dải (${t[0].label} … ${t.at(-1).label}).`);
   const r=t[i],rr=rng(parseTol(r.ds),d);return card(`DS & độ lệch tâm · ${n}`,[`Dải: <b>${r.label} mm</b>`],`<b>${r.ds}</b> <small>mm</small>`,rr,NaN,`<div class="ecc">Độ lệch tâm: <b>${r.ecc}</b></div>`+wTable(t,i))}).join('');
  $('#wOut').innerHTML=o+`<h3 class="sub">Dung sai đường kính &amp; độ lệch tâm theo đường kính dây</h3>`+ds+`<p class="note">${W.note}</p>`+list}
-['#wcode'].forEach(s=>$(s).onchange=calcWire);['#wd','#wm'].forEach(s=>$(s).oninput=calcWire);calcWire();
+['#wcode'].forEach(s=>$(s).onchange=calcWire);['#wd'].forEach(s=>$(s).oninput=calcWire);calcWire();
 
 /* ===== 3. ĐỘ CỨNG NL ===== */
 const H=D.hard;let grp='cu';
