@@ -35,7 +35,7 @@ function calcMat(){const m=D.tra[mSel.value],out=[];const v={T:num($('#nT')?.val
   let ci=0;if(b.cols.length>1){if(isNaN(v[key])){out.push(warn(`<b>${name}</b>: nhập thêm <b>${key==='W'?'chiều rộng (W)':'chiều dài (L)'}</b> để chọn đúng cột dung sai.`));return}
    ci=b.cols.findIndex(c=>inIv(v[key],c.iv));if(ci<0){out.push(warn(`<b>${name}</b>: ${key==='W'?'chiều rộng':'chiều dài'} <b>${f(v[key])}</b> nằm ngoài các cột trong bảng.`));return}}
   const raw=b.rows[ri].vals[ci],t=parseTol(raw);
-  const lines=[`Dải ${m.tLabel.toLowerCase()}: <b>${b.rows[ri].label}</b>`];if(b.cols.length>1)lines.push(`Cột ${key==='W'?'rộng':'dài'}: <b>${b.cols[ci].label}</b>`);
+  const lines=[`Dải ${m.tLabel.toLowerCase()}: <b>${b.rows[ri].label}</b>`];if(b.cols.length>1)lines.push(`Cột ${key==='W'?'rộng':'dài'}: <b>${b.cols[ci].label}</b>`);if(b.note)lines.push(`<span class="bnote">${b.note}</span>`);
   if(t.k==='none'||t.k==='text'||t.k==='amb'){const msg=t.k==='none'?'Bảng không quy định':t.k==='amb'?`<b>${raw}</b><small>Ô gốc ghi chưa rõ dấu, vui lòng đối chiếu bảng gốc</small>`:`<b>${raw}</b>`;
    out.push(card(`Dung sai ${name}${nom>=0?' · '+f(nom)+' mm':''}`,lines,msg,null,0,tblHtml(b,ri,ci)));return}
   const rr=isNaN(nom)?null:rng(t,nom);
