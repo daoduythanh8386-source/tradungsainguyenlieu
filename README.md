@@ -66,7 +66,7 @@ Trang tĩnh, đưa lên hosting nào cũng được:
 
 ## Tác giả
 
-**Tra dung sai nguyên liệu** – App được làm bởi **Đào Duy Thanh**. © Since 2026.
+**Tra Dung Sai Nguyên Liệu Đầu Vào** – App được làm bởi **Đào Duy Thanh**. © Since 2026.
 
 ## Lịch sử thay đổi
 

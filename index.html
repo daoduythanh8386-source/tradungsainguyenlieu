@@ -276,6 +276,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .tab.on,.phead h2{letter-spacing:.2px}
 #p3{--at:#a65400}#p2{--at:#08695f}
 @media(prefers-color-scheme:dark){#p3{--at:#ffc06b}#p2{--at:#6fe0d3}}
+.mnote{margin:-4px 0 10px;font-size:13.5px}.uses{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--mut)}
 .bnote{display:block;font-size:13px;font-weight:700;line-height:1.4;opacity:.85;margin-top:2px}
 /* ===== nút + khung xem QĐ04 ===== */
 .qd04-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;border:2px solid var(--a,#2457d6);background:var(--card);color:var(--at,#2457d6);font-family:inherit;font-weight:900;font-size:17px;line-height:1.25;padding:12px 14px;border-radius:16px;cursor:pointer;text-align:left;box-shadow:0 4px 12px rgba(20,45,110,.08);min-height:58px}
@@ -339,13 +340,11 @@ html.qv-on,html.qv-on body{overflow:hidden}
   </section>
 
   <section class="pane" id="p3" hidden>
-    <div class="phead"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></svg></span><div><h2>Độ cứng nguyên liệu</h2><p>Độ cứng đồng (HV), nhôm (HB), hàng thép và hàng OEM. Nhập số đo để biết đạt hay không.</p></div><button class="up" type="button">↑ Đổi mục</button></div>
+    <div class="phead"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></svg></span><div><h2>Độ cứng nguyên liệu</h2><p>Độ cứng đồng (HV), nhôm (HB), hàng thép và hàng OEM. Chọn vật liệu và mã độ cứng để xem yêu cầu.</p></div><button class="up" type="button">↑ Đổi mục</button></div>
     <div class="panel"><h2>Chọn vật liệu</h2>
       <div class="seg"><button class="on" data-g="cu">Vật liệu đồng</button><button data-g="al">Vật liệu nhôm</button><button data-g="st">Hàng thép</button><button data-g="oem">Hàng OEM</button></div>
       <div class="fld" id="hmatw"><label for="hmat">Mã vật liệu / mác thép</label><select id="hmat"></select></div>
       <div class="fld" id="htw"><label for="htemper">Mã độ cứng</label><select id="htemper"></select></div>
-      <div class="fld" id="hmw"><label for="hm">Độ cứng đo thực tế <i>(tuỳ chọn)</i></label><input id="hm" class="meas" inputmode="none" data-num placeholder="Giá trị đo" autocomplete="off"></div>
-      <div id="hst"><label>Độ cứng đo thực tế <i>(tuỳ chọn)</i></label><div class="two" style="grid-template-columns:repeat(3,1fr)"><input id="hmHB" class="meas" inputmode="none" data-num placeholder="HB"><input id="hmHRB" class="meas" inputmode="none" data-num placeholder="HRB"><input id="hmHV" class="meas" inputmode="none" data-num placeholder="HV"></div></div>
       <p class="note" id="hsrc"></p></div>
     <div class="out" id="hOut"></div>
   </section>
@@ -354,10 +353,7 @@ html.qv-on,html.qv-on body{overflow:hidden}
     <div class="panel"><h2>Chọn vật liệu</h2>
       <button type="button" class="qd04-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h8M9 17h8"/></svg><span>Xem bảng quy định QĐ04<small>TQM.QĐ04-00 · 15 trang</small></span></button>
       <div class="fld"><label for="smat">Dạng vật liệu</label><select id="smat"></select></div>
-      <div id="sIn"><div class="fld"><label><span id="sTl">Dày (T)</span> <i>mm – để tô sáng dòng</i></label><input id="sT" inputmode="none" data-num placeholder="Nhập để tô sáng (tuỳ chọn)" autocomplete="off"></div>
-      <div class="fld" id="sWw"><label>Rộng (W) <i>mm</i></label><input id="sW" inputmode="none" data-num placeholder="Tuỳ chọn" autocomplete="off"></div>
-      <div class="fld" id="sLw"><label>Dài (L) <i>mm</i></label><input id="sL" inputmode="none" data-num placeholder="Tuỳ chọn" autocomplete="off"></div>
-      </div><p class="note" id="sStat"></p><p class="note">Hiển thị đầy đủ các bảng dung sai dày/đường kính, rộng, dài và độ cong của vật liệu. Nhập thông số để tô vàng đúng ô cần tra.</p></div>
+      <div id="sIn"></div><p class="note" id="sStat"></p><p class="note">Hiển thị đầy đủ các bảng dung sai dày/đường kính, rộng, dài và độ cong của vật liệu. Nhập thông số để tô vàng đúng ô cần tra.</p></div>
     <div class="out" id="sOut"></div>
   </section>
     <section class="pane" id="p5" hidden>
@@ -393,7 +389,7 @@ html.qv-on,html.qv-on body{overflow:hidden}
   <div class="src">Dữ liệu theo bảng dung sai đầu vào – BTP · Oristar · ISO 9001:2015</div>
   <div class="src">Dung sai thép thanh: Interlloy – Tolerance tables, round bars (2015)</div>
   <div class="src" style="font-size:11px;opacity:.55">Giọng chào: Piper TTS · dữ liệu VAIS1000 (CC BY 4.0), đã chỉnh sang giọng nam trầm</div>
-  <div class="cr"><b>Tra dung sai nguyên liệu</b><br>App được làm bởi Đào Duy Thanh<br><span class="cc">©</span> Since 2026</div>
+  <div class="cr"><b>Tra Dung Sai Nguyên Liệu Đầu Vào</b><br>App được làm bởi Đào Duy Thanh<br><span class="cc">©</span> Since 2026</div>
 </footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
@@ -534,7 +530,6 @@ var BAR_DATA={"f7":{"cols":["f7"],"rows":[{"a":3.0,"b":6.0,"v":{"f7":[-0.01,-0.0
       else if(mm>mx) html+='<div class="vd ng">KHÔNG ĐẠT<small>Đo '+mm.toFixed(md)+' mm lớn hơn giới hạn trên '+mx.toFixed(dp)+' mm (vượt '+r4(mm-mx).toFixed(Math.max(n,decs(mS)))+' mm)</small></div>';
       else html+='<div class="vd ng">KHÔNG ĐẠT<small>Đo '+mm.toFixed(md)+' mm nhỏ hơn giới hạn dưới '+mn.toFixed(dp)+' mm (thiếu '+r4(mn-mm).toFixed(Math.max(n,decs(mS)))+' mm)</small></div>';
     } else if(mS.trim()!==""){
-      html+='<div class="rl" style="margin-top:8px">Ô “Đo thực tế” chưa phải là số hợp lệ.</div>';
     }
     html+='</div>';
     out.innerHTML=html+details(g,r.idx);
